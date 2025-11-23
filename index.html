@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEAT DIC - Protecting Your Deposits</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a3c6e;
+            --secondary: #2a5ba7;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #ffd166;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffd166;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-login:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-signup {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-signup:hover {
+            background-color: #c1121f;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-hero {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Problems Section */
+        .problems {
+            background-color: var(--light);
+        }
+
+        .problem-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .problem-item {
+            background-color: white;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-col p {
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        /* Login/Signup Page Styles */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 2rem 0;
+        }
+
+        .auth-box {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 450px;
+            padding: 2.5rem;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(42, 91, 167, 0.1);
+        }
+
+        .btn-auth {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-auth:hover {
+            background-color: var(--secondary);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+
+        .auth-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .dashboard-main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .dashboard-welcome {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dashboard-card i {
+            color: var(--secondary);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 0.8rem 1rem;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .error-message {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page">
+        <header>
+            <div class="container header-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="logo-text">IEAT DIC</div>
+                </div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#problems">Challenges</a></li>
+                        <li><a href="#solution">Solution</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-login" id="login-btn">Login</a>
+                    <a href="#" class="btn btn-signup" id="signup-btn">Sign Up</a>
+                </div>
+                <div class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Protecting Your Deposits, Securing Your Future</h1>
+                <p>IEAT Deposit Insurance Corporation (IEAT DIC) is a visionary and transformative response to the critical challenge of financial protection and trust restoration within the Nigerian banking landscape.</p>
+                <a href="#" class="btn btn-hero" id="learn-more-btn">Learn More</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About IEAT DIC</h2>
+                    <p>IEAT DIC is conceptualized as a private-sector-inspired, yet public-interest-driven institution designed to provide deposit insurance coverage, promote financial system stability, and strengthen depositor confidence.</p>
+                </div>
+                <div class="card-container">
+                    <div class="card">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h3>Deposit Protection</h3>
+                        <p>We protect bank depositors by insuring their deposits in case the bank fails or goes bankrupt, ensuring financial security for individuals and businesses.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Financial Stability</h3>
+                        <p>Our innovative hybrid framework explores how a privately managed deposit insurance entity could function effectively under strict regulatory oversight.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-users"></i>
+                        <h3>Trust & Transparency</h3>
+                        <p>At the heart of IEAT DIC lies a commitment to trust, transparency, and resilience, ensuring depositors' interests remain secure in a rapidly evolving financial environment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problems Section -->
+        <section class="problems" id="problems">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Accounting & Reporting Challenges</h2>
+                    <p>Deposit Insurance Corporations face several operational challenges that stem from ineffective accounting and reporting practices.</p>
+                </div>
+                <div class="problem-list">
+                    <div class="problem-item">
+                        <h3>Valuation of Failing Banks' Assets</h3>
+                        <p>Determining the accurate value of assets when a bank is failing presents significant challenges in the deposit insurance process.</p>
+                    </div>
+                    <div class="problem-item">
+                        <h3>Revenue Recognition Issues</h3>
+                        <p>Inconsistent approaches to recognizing revenue across financial institutions create reporting discrepancies.</p>
+                    </div>
+                    <div class="problem-item">
+                        <h3>Provision for Losses</h3>
+                        <p>Establishing appropriate provisions for potential losses requires accurate financial data and forecasting.</p>
+                    </div>
+                    <div class="problem-item">
+                        <h3>Investment Valuation</h3>
+                        <p>Valuing complex investment instruments consistently across the banking sector remains a persistent challenge.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-col">
+                        <h3>IEAT DIC</h3>
+                        <p>Protecting bank depositors by insuring their deposits in case the bank fails or goes bankrupt.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#problems">Challenges</a></li>
+                            <li><a href="#solution">Our Solution</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Contact Us</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                            <li><i class="fas fa-phone"></i> +234 123 456 7890</li>
+                            <li><i class="fas fa-envelope"></i> info@ieatdic.org</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 IEAT Deposit Insurance Corporation. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="hidden">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-header">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to your IEAT DIC account</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div id="login-error" class="error-message hidden">Invalid email or password. Please try again or sign up if you don't have an account.</div>
+                    <button type="submit" class="btn btn-auth">Login</button>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" id="go-to-signup">Sign up here</a></p>
+                    </div>
+                    <div class="auth-footer">
+                        <p><a href="#" id="back-to-landing">Back to Home</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="hidden">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-header">
+                    <h1>Create Account</h1>
+                    <p>Join IEAT DIC to secure your financial future</p>
+                </div>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    <div id="signup-error" class="error-message hidden"></div>
+                    <button type="submit" class="btn btn-auth">Sign Up</button>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" id="go-to-login">Login here</a></p>
+                    </div>
+                    <div class="auth-footer">
+                        <p><a href="#" id="back-to-landing-2">Back to Home</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="hidden">
+        <div class="dashboard">
+            <header class="dashboard-header">
+                <div class="container dashboard-nav">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="logo-text">IEAT DIC</div>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar">JD</div>
+                        <span id="user-name">John Doe</span>
+                        <a href="#" class="btn btn-login" id="logout-btn">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <div class="container">
+                    <div class="dashboard-welcome">
+                        <h1>Welcome, <span id="welcome-user">John Doe</span>!</h1>
+                        <p>Access comprehensive financial protection services and monitoring tools</p>
+                    </div>
+
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-chart-line"></i> Financial Overview</h3>
+                            <p>View your insured deposits, premium status, and financial health indicators.</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-shield-alt"></i> Deposit Protection</h3>
+                            <p>Check your insured deposits and coverage limits across all member banks.</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-file-invoice-dollar"></i> Reports & Statements</h3>
+                            <p>Access your financial statements, transaction history, and regulatory reports.</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-cogs"></i> CFRP Platform</h3>
+                            <p>Access the Centralized Financial Reporting Platform for seamless data submission.</p>
+                        </div>
+                    </div>
+
+                    <div class="section-title">
+                        <h2>CFRP - Centralized Financial Reporting Platform</h2>
+                        <p>The CFRP transforms the accuracy, reliability, and timeliness of financial reporting within the deposit insurance framework.</p>
+                    </div>
+
+                    <div class="card-container">
+                        <div class="card">
+                            <i class="fas fa-upload"></i>
+                            <h3>Data Upload</h3>
+                            <p>Submit financial data through our secure web portal with automatic validation checks.</p>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Automatic Validation</h3>
+                            <p>Our system checks all figures for errors or inconsistencies before acceptance.</p>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>Uniform Templates</h3>
+                            <p>Standardized reporting formats ensure consistency and reliability across all institutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // User Management
+        let users = JSON.parse(localStorage.getItem('ieatUsers')) || [];
+        let currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || null;
+
+        // Page Management
+        const landingPage = document.getElementById('landing-page');
+        const loginPage = document.getElementById('login-page');
+        const signupPage = document.getElementById('signup-page');
+        const dashboardPage = document.getElementById('dashboard-page');
+
+        // Navigation Elements
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const learnMoreBtn = document.getElementById('learn-more-btn');
+        const goToSignup = document.getElementById('go-to-signup');
+        const goToLogin = document.getElementById('go-to-login');
+        const backToLanding = document.getElementById('back-to-landing');
+        const backToLanding2 = document.getElementById('back-to-landing-2');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        // Form Elements
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const loginError = document.getElementById('login-error');
+        const signupError = document.getElementById('signup-error');
+
+        // User Display Elements
+        const userName = document.getElementById('user-name');
+        const welcomeUser = document.getElementById('welcome-user');
+        const userAvatar = document.getElementById('user-avatar');
+
+        // Show a specific page and hide others
+        function showPage(page) {
+            landingPage.classList.add('hidden');
+            loginPage.classList.add('hidden');
+            signupPage.classList.add('hidden');
+            dashboardPage.classList.add('hidden');
+            
+            page.classList.remove('hidden');
+        }
+
+        // Initialize the page based on current user status
+        function initPage() {
+            if (currentUser) {
+                // User is logged in, show dashboard
+                updateUserDisplay(currentUser);
+                showPage(dashboardPage);
+            } else {
+                // User is not logged in, show landing page
+                showPage(landingPage);
+            }
+        }
+
+        // Update user display elements with current user data
+        function updateUserDisplay(user) {
+            const displayName = user.name;
+            userName.textContent = displayName;
+            welcomeUser.textContent = displayName;
+            
+            // Create initials for avatar
+            const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase();
+            userAvatar.textContent = initials;
+        }
+
+        // Register a new user
+        function registerUser(name, email, password) {
+            // Check if user already exists
+            if (users.find(user => user.email === email)) {
+                return { success: false, message: 'An account with this email already exists.' };
+            }
+            
+            // Create new user
+            const newUser = { name, email, password };
+            users.push(newUser);
+            localStorage.setItem('ieatUsers', JSON.stringify(users));
+            
+            return { success: true, user: newUser };
+        }
+
+        // Authenticate user
+        function authenticateUser(email, password) {
+            const user = users.find(user => user.email === email && user.password === password);
+            return user ? { success: true, user } : { success: false };
+        }
+
+        // Navigation event listeners
+        loginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(loginPage);
+        });
+
+        signupBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(signupPage);
+        });
+
+        learnMoreBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(loginPage);
+        });
+
+        goToSignup.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(signupPage);
+        });
+
+        goToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(loginPage);
+        });
+
+        backToLanding.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(landingPage);
+        });
+
+        backToLanding2.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(landingPage);
+        });
+
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Clear current user from session storage
+            sessionStorage.removeItem('currentUser');
+            currentUser = null;
+            showPage(landingPage);
+        });
+
+        // Form Submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Check if user exists and credentials are correct
+            const authResult = authenticateUser(email, password);
+            
+            if (authResult.success) {
+                // Store user in session storage and redirect to dashboard
+                currentUser = authResult.user;
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUserDisplay(currentUser);
+                showPage(dashboardPage);
+                loginError.classList.add('hidden');
+            } else {
+                // Show error message
+                loginError.classList.remove('hidden');
+            }
+        });
+
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            
+            // Validation
+            if (password !== confirm) {
+                signupError.textContent = 'Passwords do not match.';
+                signupError.classList.remove('hidden');
+                return;
+            }
+            
+            if (password.length < 6) {
+                signupError.textContent = 'Password must be at least 6 characters long.';
+                signupError.classList.remove('hidden');
+                return;
+            }
+            
+            // Register the user
+            const registrationResult = registerUser(name, email, password);
+            
+            if (registrationResult.success) {
+                // Store user in session storage and redirect to dashboard
+                currentUser = registrationResult.user;
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUserDisplay(currentUser);
+                showPage(dashboardPage);
+                signupError.classList.add('hidden');
+            } else {
+                // Show error message
+                signupError.textContent = registrationResult.message;
+                signupError.classList.remove('hidden');
+            }
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('nav-menu').classList.remove('show');
+                }
+            });
+        });
+
+        // Initialize the page
+        initPage();
+    </script>
+</body>
+</html>
